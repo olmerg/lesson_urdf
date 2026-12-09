@@ -204,25 +204,45 @@ ros2 launch lesson_urdf view_robot_launch.py
 
 Validation should be performed both before and after modifying the URDF. A model that opens in RViz2 can still contain incorrect axes, limits, collision geometry, or illustrative dynamic values.
 
-## Run with ROS 2 Humble, Docker, and WSL2
+## Run with ROS 2 Humble and Docker
 
-From Ubuntu inside WSL2, with Docker Desktop using the WSL2 backend:
+The ROS package and image are shared. Graphical integration is selected with a Compose override.
+
+### WSL2
+
+Run from Ubuntu inside WSL2 with Docker Desktop using the WSL2 backend:
 
 ```bash
 cd /path/to/lesson_urdf
-make build
-make up
+make wsl-build
+make wsl-up
 ```
 
-This environment uses Ubuntu 22.04 and ROS 2 Humble. RViz2 and `joint_state_publisher_gui` use WSLg. If Docker Desktop reports an outdated engine or cannot find the image, update and restart Docker Desktop on Windows before trying again.
+RViz2 and `joint_state_publisher_gui` use WSLg. The WSL override mounts the graphical sockets from `/mnt/wslg`.
 
-Open another shell in the same environment with:
+### Native Linux
+
+Run from a graphical Linux session:
 
 ```bash
-make shell
+cd /path/to/lesson_urdf
+make linux-build
+make linux-up
 ```
 
-Build and launch manually inside the container with:
+The Linux override mounts `/tmp/.X11-unix` and the current user's `.Xauthority` cookie. A Wayland host must provide an X11 compatibility session for these commands.
+
+Open another shell with:
+
+```bash
+make wsl-shell
+# or
+make linux-shell
+```
+
+Stop the corresponding environment with `make wsl-down` or `make linux-down`.
+
+Build and launch manually inside a container with:
 
 ```bash
 cd /workspace
@@ -231,4 +251,4 @@ source install/setup.bash
 ros2 launch lesson_urdf view_robot_launch.py
 ```
 
-The repository is mounted at `/workspace/src/lesson_urdf`, so local source changes are included after rebuilding the workspace without rebuilding the image.
+The repository is mounted at `/workspace/src/lesson_urdf`, so source changes are included after rebuilding the workspace without rebuilding the image.

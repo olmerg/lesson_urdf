@@ -1,13 +1,25 @@
-.PHONY: build up down shell
+.PHONY: wsl-build wsl-up wsl-down wsl-shell linux-build linux-up linux-down linux-shell
 
-build:
-	docker compose build
+wsl-build:
+	docker compose -f compose.yaml -f compose.wsl.yaml build
 
-up:
-	docker compose up
+wsl-up:
+	docker compose -f compose.yaml -f compose.wsl.yaml up
 
-down:
-	docker compose down
+wsl-down:
+	docker compose -f compose.yaml -f compose.wsl.yaml down
 
-shell:
-	docker compose run --rm lesson-urdf bash
+wsl-shell:
+	docker compose -f compose.yaml -f compose.wsl.yaml run --rm lesson-urdf bash
+
+linux-build:
+	docker compose -f compose.yaml -f compose.linux.yaml build
+
+linux-up:
+	docker compose -f compose.yaml -f compose.linux.yaml up
+
+linux-down:
+	docker compose -f compose.yaml -f compose.linux.yaml down
+
+linux-shell:
+	docker compose -f compose.yaml -f compose.linux.yaml run --rm lesson-urdf bash
