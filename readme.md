@@ -1,5 +1,7 @@
 # Planar 3-DOF Manipulator
 
+![Planar 3-DOF manipulator robot](robotplanar.PNG)
+
 Introductory **URDF with ROS 2 Humble** laboratory. The objective is to understand how an XML description creates a kinematic chain that `robot_state_publisher` publishes as transforms and RViz2 displays.
 
 ## Learning outcomes
@@ -21,29 +23,6 @@ y &= l_1\sin q_1 + l_2\sin(q_1+q_2) + l_3\sin(q_1+q_2+q_3).
 \end{aligned}
 $$
 
-## Suggested class flow
-
-**Observe, 15 min:** run RViz2, move each slider, and identify the corresponding joint.
-
-**Explain, 20 min:** connect the URDF to the kinematic chain and the equation above.
-
-**Modify, 45 min:** change the limit of `joint_2`, then its axis, and finally one length. Write a prediction before each change.
-
-**Verify, 20 min:** validate the file and inspect the TF tree, not only the visual appearance.
-
-**Close, 20 min:** explain why a syntactically valid URDF can still contain physically unsuitable masses, inertias, or collisions.
-
-## Assessment artifact
-
-Submit an RViz2 screenshot, the modified XML, and a response of at most 200 words explaining what changed, how it was verified, and the difference between visual geometry, collision geometry, and kinematics.
-
-Rubric: valid model (40%), XML-motion relationship (30%), technical verification (20%), and clarity (10%).
-
-## Scope
-
-This exercise is exclusively about URDF and ROS 2. Constructing MJCF and running physics in MuJoCo belong to a later class. The current masses and inertias are illustrative values.
-
-Reference: [URDF in ROS 2 Humble](https://docs.ros.org/en/humble/p/urdf/).
 
 ## Model chain
 
@@ -56,10 +35,15 @@ root Link: world has 1 child(ren)
             child(1):  link_2
                 child(1):  gripper
                     child(1):  end
-
 ```
 
 ## Step-by-step construction
+
+This is an adaptation of an old ROS Industrial tutorial ([documentation](https://industrial-training-master.readthedocs.io/)) about how to create URDF files.
+
+![Planar 3-DOF manipulator robot](robotplanar.PNG)
+
+where $l_1=l_2=0.5$ m and $l_3=0.18$ m.
 
 URDF is an XML specification for describing kinematic structure, geometry, and some dynamic properties. A `link` represents a body, while a `joint` represents the kinematic relationship between bodies. Use the [official URDF reference](https://docs.ros.org/en/humble/p/urdf/) to investigate attributes outside this exercise.
 
