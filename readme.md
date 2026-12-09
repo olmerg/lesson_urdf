@@ -214,8 +214,7 @@ Run from Ubuntu inside WSL2 with Docker Desktop using the WSL2 backend:
 
 ```bash
 cd /path/to/lesson_urdf
-make wsl-build
-make wsl-up
+docker compose -f compose.yaml -f compose.wsl.yaml up --build
 ```
 
 RViz2 and `joint_state_publisher_gui` use WSLg. The WSL override mounts the graphical sockets from `/mnt/wslg`.
@@ -226,8 +225,7 @@ Run from a graphical Linux session:
 
 ```bash
 cd /path/to/lesson_urdf
-make linux-build
-make linux-up
+docker compose -f compose.yaml -f compose.linux.yaml up --build
 ```
 
 The Linux override mounts `/tmp/.X11-unix` and the current user's `.Xauthority` cookie. A Wayland host must provide an X11 compatibility session for these commands.
@@ -235,12 +233,18 @@ The Linux override mounts `/tmp/.X11-unix` and the current user's `.Xauthority` 
 Open another shell with:
 
 ```bash
-make wsl-shell
+docker compose -f compose.yaml -f compose.wsl.yaml run --rm lesson-urdf bash
 # or
-make linux-shell
+docker compose -f compose.yaml -f compose.linux.yaml run --rm lesson-urdf bash
 ```
 
-Stop the corresponding environment with `make wsl-down` or `make linux-down`.
+Stop with the same files and `down`:
+
+```bash
+docker compose -f compose.yaml -f compose.wsl.yaml down
+# or
+docker compose -f compose.yaml -f compose.linux.yaml down
+```
 
 Build and launch manually inside a container with:
 
