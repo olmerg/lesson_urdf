@@ -206,53 +206,16 @@ Validation should be performed both before and after modifying the URDF. A model
 
 ## Run with ROS 2 Humble and Docker
 
-The ROS package and image are shared. Graphical integration is selected with a Compose override.
-
-### WSL2
-
-Run from Ubuntu inside WSL2 with Docker Desktop using the WSL2 backend:
+WSL2:
 
 ```bash
-cd /path/to/lesson_urdf
 docker compose -f compose.yaml -f compose.wsl.yaml up --build
 ```
 
-RViz2 and `joint_state_publisher_gui` use WSLg. The WSL override mounts the graphical sockets from `/mnt/wslg`.
-
-### Native Linux
-
-Run from a graphical Linux session:
+Native Linux:
 
 ```bash
-cd /path/to/lesson_urdf
 docker compose -f compose.yaml -f compose.linux.yaml up --build
 ```
 
-The Linux override mounts `/tmp/.X11-unix` and the current user's `.Xauthority` cookie. A Wayland host must provide an X11 compatibility session for these commands.
-
-Open another shell with:
-
-```bash
-docker compose -f compose.yaml -f compose.wsl.yaml run --rm lesson-urdf bash
-# or
-docker compose -f compose.yaml -f compose.linux.yaml run --rm lesson-urdf bash
-```
-
-Stop with the same files and `down`:
-
-```bash
-docker compose -f compose.yaml -f compose.wsl.yaml down
-# or
-docker compose -f compose.yaml -f compose.linux.yaml down
-```
-
-Build and launch manually inside a container with:
-
-```bash
-cd /workspace
-colcon build --symlink-install
-source install/setup.bash
-ros2 launch lesson_urdf view_robot_launch.py
-```
-
-The repository is mounted at `/workspace/src/lesson_urdf`, so source changes are included after rebuilding the workspace without rebuilding the image.
+Stop with the same files and `down` instead of `up`. Both environments automatically build the workspace and launch RViz2 plus the joint-state publisher GUI.
