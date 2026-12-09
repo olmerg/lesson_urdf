@@ -41,8 +41,6 @@ root Link: world has 1 child(ren)
 
 This is an adaptation of an old ROS Industrial tutorial ([documentation](https://industrial-training-master.readthedocs.io/)) about how to create URDF files.
 
-![Planar 3-DOF manipulator robot](robotplanar.PNG)
-
 where $l_1=l_2=0.5$ m and $l_3=0.18$ m.
 
 URDF is an XML specification for describing kinematic structure, geometry, and some dynamic properties. A `link` represents a body, while a `joint` represents the kinematic relationship between bodies. Use the [official URDF reference](https://docs.ros.org/en/humble/p/urdf/) to investigate attributes outside this exercise.
