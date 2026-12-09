@@ -1,9 +1,52 @@
+# Planar 3-DOF Manipulator
 
-# Planar 3DOF manipulator robot
+Introductory **URDF with ROS 2 Humble** laboratory. The objective is to understand how an XML description creates a kinematic chain that `robot_state_publisher` publishes as transforms and RViz2 displays.
 
-This project implements a 3D planar robot in urdf. It also contain a launch with a *robot_state_publisher* and a *joint_state_publisher_gui*
+## Learning outcomes
 
-This urdf create a planar robot with the next chain:
+1. Distinguish a `link`, a `joint`, visual geometry, and collision geometry.
+2. Anticipate the effect of `origin`, `axis`, and `limit`.
+3. Relate joint states to the TF transforms published by ROS 2.
+4. Validate the model with `check_urdf`, RViz2, and `joint_state_publisher_gui`.
+5. Recognize the scope of the exercise: URDF describes the robot, but it is not by itself a physics simulation.
+
+## Kinematic model
+
+The manipulator lengths are $l_1=0.5\ \text{m}$, $l_2=0.5\ \text{m}$, and $l_3=0.18\ \text{m}$. For angles $q_1$, $q_2$, and $q_3$:
+
+$$
+\begin{aligned}
+x &= l_1\cos q_1 + l_2\cos(q_1+q_2) + l_3\cos(q_1+q_2+q_3),\\
+y &= l_1\sin q_1 + l_2\sin(q_1+q_2) + l_3\sin(q_1+q_2+q_3).
+\end{aligned}
+$$
+
+## Suggested class flow
+
+**Observe, 15 min:** run RViz2, move each slider, and identify the corresponding joint.
+
+**Explain, 20 min:** connect the URDF to the kinematic chain and the equation above.
+
+**Modify, 45 min:** change the limit of `joint_2`, then its axis, and finally one length. Write a prediction before each change.
+
+**Verify, 20 min:** validate the file and inspect the TF tree, not only the visual appearance.
+
+**Close, 20 min:** explain why a syntactically valid URDF can still contain physically unsuitable masses, inertias, or collisions.
+
+## Assessment artifact
+
+Submit an RViz2 screenshot, the modified XML, and a response of at most 200 words explaining what changed, how it was verified, and the difference between visual geometry, collision geometry, and kinematics.
+
+Rubric: valid model (40%), XML-motion relationship (30%), technical verification (20%), and clarity (10%).
+
+## Scope
+
+This exercise is exclusively about URDF and ROS 2. Constructing MJCF and running physics in MuJoCo belong to a later class. The current masses and inertias are illustrative values.
+
+Reference: [URDF in ROS 2 Humble](https://docs.ros.org/en/humble/p/urdf/).
+
+## Model chain
+
 ```
 robot name is: planar_3dof
 ---------- Successfully Parsed XML ---------------
@@ -16,54 +59,53 @@ root Link: world has 1 child(ren)
 
 ```
 
+## Step-by-step construction
 
+URDF is an XML specification for describing kinematic structure, geometry, and some dynamic properties. A `link` represents a body, while a `joint` represents the kinematic relationship between bodies. Use the [official URDF reference](https://docs.ros.org/en/humble/p/urdf/) to investigate attributes outside this exercise.
 
+- Open a terminal in the repository Docker container.
+- [Create a ROS 2 Humble package](https://docs.ros.org/en/humble/Tutorials/Beginner-Client-Libraries/Creating-Your-First-ROS2-Package.html):
 
-This is an adaptation of an old example of ros industrial tutorial(before [docs](https://industrial-training-master.readthedocs.io/) ) about how to create and urdf files
-
-![](robotplanar.PNG)
-
-where, $l_1=l_2=0.5$ y $l_3=0.18$ 
-
-**TODO: put the instruction about how to create the urdf**
-The full name of URDF (United Robotics Description Format) is a language format used to describe robots in the XML grammar framework. URDF is very popular in ROS world. We can model the robot through URDF and put it in ROS for simulation and analysis.
-
-The robot should be described through a tags, where the ***link*** represent the geometry of the robot and the ***joint*** represent the articulation or degree of fredoom of the robot. The tags are documented in [wiki ros](http://wiki.ros.org/urdf/XML), where can be find other tags like sensor or transmission  which let to describe this part of robot.
-
-Steps to reproduce this repository:
-- open a terminal inside the docker of [ros2_start](https://github.com/olmerg/ros2_start) or create a workspace.
-
-- [create a package](https://docs.ros.org/en/foxy/Tutorials/Creating-Your-First-ROS2-Package.html):
 ```
     cd src
     ros2 pkg create --build-type ament_python lesson_urdf
 ```
+
 - Edit the files package.xml to add the next dependencies and your information about the package
-```      
+
+```
       <depend>urdf</depend>
       <build_depend>launch_ros</build_depend>
       <exec_depend>launch_ros</exec_depend>
       <exec_depend>robot_state_publisher</exec_depend>
       <exec_depend>joint_state_publisher_gui</exec_depend>
-``` 
+```
+
 - make a folder urdf inside package
+
 ```
     cd src/lesson_urdf
     mkdir urdf
-    gedit planar_3dof.urdf
+    code urdf/planar_3dof.urdf
 ```
+
 - Create the tag robot inside the file
-```      
+
+```
     <?xml version="1.0"?>
     <robot name="planar_3dof" xmlns:xacro="http://ros.org/wiki/xacro">
     </robot>
- ```
+```
+
 - create a link without geometry which is the world (inside tag ***robot***)
- ```
+
+```
  <link name="world" />
- ```
-- create a link **base_link** which describe the base of the robot of the figure. Note that this link has a ***visual*** tag which describe the ***geometry*** an ***material*** of the piece. It also contain another geometry which is the ***collision*** geometry which could describe a simplified geometry to check collision or other tasks. In this case we represent the base of the robot with a ***cylinder*** of length 0.1 and width 0.2. The cilynde ris created 
-```  
+```
+
+- create a link **base_link** which describe the base of the robot of the figure. Note that this link has a ***visual*** tag which describe the ***geometry*** an ***material*** of the piece. It also contain another geometry which is the ***collision*** geometry which could describe a simplified geometry to check collision or other tasks. In this case we represent the base of the robot with a ***cylinder*** of length 0.1 and width 0.2. The cilynde ris created
+
+```
   <link name="base_link">
     <visual>
       <origin rpy="0 0 0" xyz="0 0 0" />
@@ -81,17 +123,21 @@ Steps to reproduce this repository:
     </geometry>
     <material name="grey"/>
   </collision>
-    
+
   </link>
 ```
--  create a ***joint*** fixed to the world
+
+- create a ***joint*** fixed to the world
+
 ```
 <joint name="fixed" type="fixed">
     <parent link="world" />
     <child link="base_link" />
   </joint>
-```  
- - now create the ***link*** link_1, but now the geometry will be an stl file inside the folder meshes of our project (lesson_urdf). Note that we also can add ***inertial*** propierties of the robot like center of mass and inertia matrix of each link. Also note that collision and visual geometry could be diferrent. Here the cylinder made to simplify the link has a length 0.5 and radius 0.05, but this geometry is created over z axis since -0.25, so in ***origin*** we rotate the figure in y 90 degrees(1.5708) and translate in x 0.25 to start in zero. 
+```
+
+- now create the ***link*** link_1, but now the geometry will be an stl file inside the folder meshes of our project (lesson_urdf). Note that we also can add ***inertial*** propierties of the robot like center of mass and inertia matrix of each link. Also note that collision and visual geometry could be diferrent. Here the cylinder made to simplify the link has a length 0.5 and radius 0.05, but this geometry is created over z axis since -0.25, so in ***origin*** we rotate the figure in y 90 degrees(1.5708) and translate in x 0.25 to start in zero.
+
 ```
     <link name="link_1">
     <visual>
@@ -113,8 +159,10 @@ Steps to reproduce this repository:
       <inertia ixx="1.0" ixy="0.0" ixz="0.0" iyy="1.0" iyz="0.0" izz="1.0" />
     </inertial>
   </link>
- ```
+```
+
 - now we create the ***joint*** with ***parent*** the base_link and ***child*** the link_1 of type *revolute*. Note that here the ***axis*** of rotation  is over z and the link_1 is translated 0.05 over z from the origin of the base_link.
+
 ```
   <joint name="joint_1" type="revolute">
     <parent link="base_link" />
@@ -124,45 +172,63 @@ Steps to reproduce this repository:
     <limit lower="-1.57" upper="1.57" effort="0" velocity="0.5" />
   </joint>
 ```
-- Repetae the process for *link_2*, *gripper* and a link without geomtery *end* 
-...
 
-- save the file
-- now copy the meshes,rviz and launch folder (TODO [tutorial about launch](https://docs.ros.org/en/foxy/Tutorials/Launch-system.html))
-- configure in setup.py the files to be copy:
-     - Add the library at the beginning of the file
-        ```
-        from glob import glob
-        ```  
-     - append these  lines inside data_files
-        ```
-            ('share/' + package_name, glob('launch/*.py')),
-  	        ('share/' + package_name+'/urdf/', glob('urdf/*')),
-            ('share/' + package_name+'/rviz/', glob('rviz/*')),
-  	        ('share/' + package_name+'/meshes/collision/', glob('meshes/collision/*')),
-  	        ('share/' + package_name+'/meshes/visual/', glob('meshes/visual/*')),
-        ```
-- compile the workspace
-```
-    colcon build --symlink-install
-```
-- add to path the workspace
-```
-    . install/setup.bash
-```
-- run the launch file
-```
-    ros2 launch lesson_urdf view_robot_launch.py
+- Repeat the process for `link_2`, `gripper`, and the geometry-free `end` link.
+- Save the file.
+- Copy the `meshes`, `rviz`, and `launch` folders. See the [Humble launch tutorial](https://docs.ros.org/en/humble/Tutorials/Intermediate/Launch/Launch-Main.html).
+- In `setup.py`, import `glob` and install the package resources under the share directory:
+
+```python
+from glob import glob
+
+('share/' + package_name + '/launch', glob('launch/*.py')),
+('share/' + package_name + '/urdf', glob('urdf/*')),
+('share/' + package_name + '/rviz', glob('rviz/*')),
+('share/' + package_name + '/meshes/collision', glob('meshes/collision/*')),
+('share/' + package_name + '/meshes/visual', glob('meshes/visual/*')),
 ```
 
+- Build the workspace:
 
+```bash
+colcon build --symlink-install
+source install/setup.bash
+```
 
+- Validate and launch the robot:
 
-Some error could be:
-To execute this package please add this to the .bashrc or to the specific console ([Show basic URDF model in Rviz2](https://answers.ros.org/question/348984/show-basic-urdf-model-in-rviz2/) )
+```bash
+check_urdf src/lesson_urdf/urdf/planar_3dof.urdf
+ros2 launch lesson_urdf view_robot_launch.py
+```
 
-echo "export LC_NUMERIC="en_US.UTF-8"" >> ~/.bashrc
+Validation should be performed both before and after modifying the URDF. A model that opens in RViz2 can still contain incorrect axes, limits, collision geometry, or illustrative dynamic values.
 
+## Run with ROS 2 Humble, Docker, and WSL2
 
+From Ubuntu inside WSL2, with Docker Desktop using the WSL2 backend:
 
+```bash
+cd /path/to/lesson_urdf
+make build
+make up
+```
 
+This environment uses Ubuntu 22.04 and ROS 2 Humble. RViz2 and `joint_state_publisher_gui` use WSLg. If Docker Desktop reports an outdated engine or cannot find the image, update and restart Docker Desktop on Windows before trying again.
+
+Open another shell in the same environment with:
+
+```bash
+make shell
+```
+
+Build and launch manually inside the container with:
+
+```bash
+cd /workspace
+colcon build --symlink-install
+source install/setup.bash
+ros2 launch lesson_urdf view_robot_launch.py
+```
+
+The repository is mounted at `/workspace/src/lesson_urdf`, so local source changes are included after rebuilding the workspace without rebuilding the image.
