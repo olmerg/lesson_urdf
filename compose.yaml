@@ -1,0 +1,12 @@
+services:
+  lesson-urdf:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: humanoids-itc/lesson-urdf:humble
+    stdin_open: true
+    tty: true
+    network_mode: host
+    ipc: host
+    volumes:
+      - .:/workspace/src/lesson_urdf
