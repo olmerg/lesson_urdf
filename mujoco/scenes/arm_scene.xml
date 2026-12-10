@@ -1,0 +1,44 @@
+<mujoco model="planar_3dof_scene">
+  <include file="../models/planar_3dof.xml"/>
+
+  <statistic extent="2" center="0.45 0 0.25"/>
+
+  <visual>
+    <headlight diffuse="0.7 0.7 0.7" ambient="0.35 0.35 0.35"/>
+    <global azimuth="135" elevation="-20"/>
+    <rgba haze="0.1 0.15 0.2 1"/>
+  </visual>
+
+  <asset>
+    <texture name="floor_texture" type="2d" builtin="checker"
+      rgb1="0.25 0.3 0.35" rgb2="0.15 0.18 0.22"
+      width="512" height="512"/>
+    <material name="floor_material" texture="floor_texture"
+      texrepeat="5 5" reflectance="0.2"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0 0 3" dir="0 0 -1" directional="true"/>
+    <geom name="floor" type="plane" size="2 2 0.05" pos="0 0 -0.42"
+      material="floor_material"/>
+
+    <body name="table" pos="0.65 0 -0.04">
+      <geom name="table_top" type="box" size="0.5 0.45 0.04"
+        pos="0 0 0" rgba="0.45 0.28 0.15 1"/>
+      <geom name="table_left_leg" type="box" size="0.03 0.38 0.15"
+        pos="-0.42 0 -0.19" rgba="0.25 0.25 0.25 1"/>
+      <geom name="table_right_leg" type="box" size="0.03 0.38 0.15"
+        pos="0.42 0 -0.19" rgba="0.25 0.25 0.25 1"/>
+    </body>
+
+    <body name="demo_cube" pos="1.0 0.3 0.04">
+      <freejoint/>
+      <geom name="demo_cube_geometry" type="box" size="0.035 0.035 0.035"
+        mass="0.1" rgba="0.95 0.65 0.1 1"/>
+    </body>
+  </worldbody>
+
+  <keyframe>
+    <key name="home" qpos="0 0 0 0.85 0 0.04 1 0 0 0"/>
+  </keyframe>
+</mujoco>

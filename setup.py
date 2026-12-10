@@ -16,6 +16,12 @@ setup(
         ('share/' + package_name + '/rviz', glob('rviz/*')),
         ('share/' + package_name + '/meshes/collision', glob('meshes/collision/*')),
         ('share/' + package_name + '/meshes/visual', glob('meshes/visual/*')),
+        ('share/' + package_name + '/mujoco',
+            glob('mujoco/*.md') + glob('mujoco/*.sh')),
+        ('share/' + package_name + '/mujoco/models', glob('mujoco/models/*')),
+        ('share/' + package_name + '/mujoco/scenes', glob('mujoco/scenes/*')),
+        ('share/' + package_name + '/mujoco/experiments',
+            glob('mujoco/experiments/*')),
     ],
     install_requires=['setuptools'],
     zip_safe=True,
@@ -26,6 +32,8 @@ setup(
     tests_require=['pytest'],
     entry_points={
         'console_scripts': [
+            'mujoco_simulator = lesson_urdf.mujoco_simulator:main',
+            'mujoco_ros_bridge = lesson_urdf.mujoco_ros_bridge:main',
         ],
     },
 )
