@@ -1,0 +1,7 @@
+build/
+install/
+log/
+.venv/
+__pycache__/
+*.pyc
+mujoco/third_party/

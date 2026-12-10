@@ -186,6 +186,18 @@ ros2 launch lesson_urdf view_robot_launch.py
 
 Validation should be performed both before and after modifying the URDF. A model that opens in RViz2 can still contain incorrect axes, limits, collision geometry, or illustrative dynamic values.
 
+## Next lesson: MuJoCo
+
+The `lesson_mujoco` branch continues with the same planar arm:
+
+- manual construction of an MJCF model;
+- mass, inertia, gravity, friction, and joint damping;
+- an environment with a table and object;
+- `JointState` communication with ROS 2;
+- optional use of MuJoCo Menagerie assets for the environment.
+
+See [mujoco/README.md](mujoco/README.md).
+
 ## Run with ROS 2 Humble and Docker
 
 WSL2:
@@ -201,3 +213,6 @@ docker compose -f compose.yaml -f compose.linux.yaml up --build
 ```
 
 Stop with the same files and `down` instead of `up`. Both environments automatically build the workspace and launch RViz2 plus the joint-state publisher GUI.
+
+On the `lesson_mujoco` branch, the original service remains unchanged. Run
+the separate MuJoCo service with the command documented in `mujoco/README.md`.

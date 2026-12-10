@@ -4,3 +4,5 @@ log/
 __pycache__/
 *.pyc
 .git/
+.venv/
+mujoco/third_party/

@@ -1,6 +1,33 @@
 services:
   lesson-urdf:
+    entrypoint:
+      - /usr/local/bin/lesson-urdf-entrypoint
+    command:
+      - ros2
+      - launch
+      - lesson_urdf
+      - view_robot_launch.py
     environment:
+      ROS_DOMAIN_ID: "30"
+      DISPLAY: ${DISPLAY}
+      XAUTHORITY: /root/.Xauthority
+      LIBGL_ALWAYS_SOFTWARE: "1"
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:ro
+      - ${HOME}/.Xauthority:/root/.Xauthority:ro
+  lesson-mujoco:
+    extends:
+      file: compose.yaml
+      service: lesson-urdf
+    entrypoint:
+      - /usr/local/bin/lesson-urdf-entrypoint
+    command:
+      - ros2
+      - launch
+      - lesson_urdf
+      - mujoco_launch.py
+    environment:
+      ROS_DOMAIN_ID: "31"
       DISPLAY: ${DISPLAY}
       XAUTHORITY: /root/.Xauthority
       LIBGL_ALWAYS_SOFTWARE: "1"

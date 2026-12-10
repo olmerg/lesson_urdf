@@ -1,11 +1,40 @@
 services:
   lesson-urdf:
+    entrypoint:
+      - /usr/local/bin/lesson-urdf-entrypoint
+    command:
+      - ros2
+      - launch
+      - lesson_urdf
+      - view_robot_launch.py
     environment:
+      ROS_DOMAIN_ID: "30"
       DISPLAY: ${DISPLAY:-:0}
       WAYLAND_DISPLAY: ${WAYLAND_DISPLAY:-wayland-0}
       XDG_RUNTIME_DIR: /tmp/runtime-root
       PULSE_SERVER: /mnt/wslg/PulseServer
       LIBGL_ALWAYS_SOFTWARE: "1"
     volumes:
-      - /mnt/wslg:/mnt/wslg
-      - /mnt/wslg/.X11-unix:/tmp/.X11-unix:ro
+      - /run/desktop/mnt/host/wslg:/mnt/wslg:rw
+      - /run/desktop/mnt/host/wslg/.X11-unix:/tmp/.X11-unix:rw
+  lesson-mujoco:
+    extends:
+      file: compose.yaml
+      service: lesson-urdf
+    entrypoint:
+      - /usr/local/bin/lesson-urdf-entrypoint
+    command:
+      - ros2
+      - launch
+      - lesson_urdf
+      - mujoco_launch.py
+    environment:
+      ROS_DOMAIN_ID: "31"
+      DISPLAY: ${DISPLAY:-:0}
+      WAYLAND_DISPLAY: ${WAYLAND_DISPLAY:-wayland-0}
+      XDG_RUNTIME_DIR: /tmp/runtime-root
+      PULSE_SERVER: /mnt/wslg/PulseServer
+      LIBGL_ALWAYS_SOFTWARE: "1"
+    volumes:
+      - /run/desktop/mnt/host/wslg:/mnt/wslg:rw
+      - /run/desktop/mnt/host/wslg/.X11-unix:/tmp/.X11-unix:rw

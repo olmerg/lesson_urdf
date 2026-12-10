@@ -1,0 +1,70 @@
+<mujoco model="planar_3dof">
+  <compiler angle="radian" autolimits="true" balanceinertia="true"
+    meshdir="../../meshes/visual"/>
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast"/>
+
+  <asset>
+    <mesh name="arm_link_mesh" file="arm_link.stl"/>
+    <mesh name="gripper_mesh" file="gripper.stl"/>
+  </asset>
+
+  <default>
+    <joint axis="0 0 1" limited="true" range="-1.5708 1.5708"
+      damping="0.05" frictionloss="0.02"/>
+    <geom type="capsule" rgba="0.8 0.1 0.1 1" contype="1" conaffinity="1"/>
+    <position ctrllimited="true" ctrlrange="-1.5708 1.5708" kp="50" kv="7"/>
+  </default>
+
+  <worldbody>
+    <body name="base_link" pos="0 0 0">
+      <geom name="base" type="cylinder" size="0.2 0.05" pos="0 0 0.05"
+        rgba="0 0.8 0.8 1" mass="3"/>
+
+      <body name="link_1" pos="0 0 0.1">
+        <inertial pos="0.25 0 0" mass="1"
+          diaginertia="0.00125 0.02188 0.02188"/>
+        <joint name="joint_1"/>
+        <geom name="link_1_visual" type="mesh" mesh="arm_link_mesh"
+          contype="0" conaffinity="0" group="2"/>
+        <geom name="link_1_collision" fromto="0 0 0 0.5 0 0"
+          size="0.05" group="3"/>
+
+        <body name="link_2" pos="0.5 0 0">
+          <inertial pos="0.25 0 0" mass="1"
+            diaginertia="0.00125 0.02188 0.02188"/>
+          <joint name="joint_2"/>
+          <geom name="link_2_visual" type="mesh" mesh="arm_link_mesh"
+            contype="0" conaffinity="0" group="2"/>
+          <geom name="link_2_collision" fromto="0 0 0 0.5 0 0"
+            size="0.05" group="3"/>
+
+          <body name="gripper" pos="0.5 0 0">
+            <inertial pos="0.09 0 0" mass="0.3"
+              diaginertia="0.00024 0.00093 0.00093"/>
+            <joint name="joint_3"/>
+            <geom name="gripper_visual" type="mesh" mesh="gripper_mesh"
+              contype="0" conaffinity="0" group="2"
+              rgba="0.4 0.4 0.4 1"/>
+            <geom name="gripper_collision" fromto="0 0 0 0.18 0 0"
+              size="0.04" group="3" rgba="0.4 0.4 0.4 1"/>
+            <site name="end_effector" pos="0.18 0 0" size="0.015"
+              rgba="1 0.8 0 1"/>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <position name="joint_1_position" joint="joint_1"/>
+    <position name="joint_2_position" joint="joint_2"/>
+    <position name="joint_3_position" joint="joint_3"/>
+  </actuator>
+
+  <sensor>
+    <jointpos name="joint_1_position_sensor" joint="joint_1"/>
+    <jointpos name="joint_2_position_sensor" joint="joint_2"/>
+    <jointpos name="joint_3_position_sensor" joint="joint_3"/>
+    <framepos name="end_effector_position" objtype="site" objname="end_effector"/>
+  </sensor>
+</mujoco>
